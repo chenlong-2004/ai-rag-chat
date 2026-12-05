@@ -14,6 +14,7 @@ class RagRequest(BaseModel):
 class AskResponse(BaseModel):
     status: str
     question: str
+    retrieved_context: str = Field(description="本次回答实际引用的本地资料原文；未命中时为空字符串")
     answer: str
 
 

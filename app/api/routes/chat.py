@@ -16,5 +16,5 @@ def ask_ai(
     request: AskRequest,
     settings: Annotated[Settings, Depends(get_settings_dep)],
 ) -> AskResponse:
-    answer = ask_with_tone(request.question, request.tone, settings)
-    return AskResponse(status="success", question=request.question, answer=answer)
+    result = ask_with_tone(request.question, request.tone, settings)
+    return AskResponse(status="success", question=request.question, **result)

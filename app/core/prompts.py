@@ -21,6 +21,15 @@ def build_tone_system(tone: str) -> str:
     )
 
 
+def build_rag_tone_system(tone: str, context: str) -> str:
+    """语气 + 参考资料双重约束：/ask 走 RAG 时使用的系统提示词。"""
+    return (
+        f"你是一个严谨、专业的企业智能客服助手，回答语气{tone}。\n"
+        "请严格根据以下【参考资料】回答用户问题，回答必须基于并体现参考资料中的内容，不得编造。\n"
+        f"【参考资料】\n{context}"
+    )
+
+
 def build_json_extract_user_message(text: str) -> str:
     """生成 JSON 提取任务的用户消息（原 main.py 的第二次请求）。"""
     return (

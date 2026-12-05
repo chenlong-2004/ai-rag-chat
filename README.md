@@ -91,9 +91,11 @@ uvicorn app.main:app --reload
 
 | 接口 | 说明 | 请求体 |
 |---|---|---|
-| POST /ask | 基础问答，可指定语气 | `{"question": "...", "tone": "专业严谨"}` |
+| POST /ask | RAG 问答（先检索本地资料），可指定语气 | `{"question": "...", "tone": "专业严谨"}` |
 | POST /ask_rag | RAG 问答（字符计分检索） | `{"question": "..."}` |
 | POST /ask_rag_langchain | RAG 问答（关键词检索 + LangChain 链） | `{"question": "..."}` |
+
+三个接口的响应都包含 `retrieved_context`（本次实际引用的资料原文；未命中时为空串）与 `answer`（未命中时为兜底话术）。
 
 ```bash
 curl -X POST http://127.0.0.1:8000/ask_rag \
