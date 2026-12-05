@@ -29,7 +29,7 @@ class RagEngine:
 
     def answer(self, question: str, mode: str = "chars") -> dict:
         """执行完整 RAG 流程，返回 {retrieved_context, answer}。"""
-        context = self.retrieve(question, mode)
+        context = self.retrieve(question, mode).strip()
         if not context:
             return {"retrieved_context": "", "answer": FALLBACK_ANSWER}
         try:

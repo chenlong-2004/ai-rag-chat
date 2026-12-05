@@ -49,6 +49,9 @@ app/
 └── utils/
     └── logger.py         #   统一日志
 
+data/
+└── company_rules.txt     # 本地知识库（每行一条规定，可自行扩充）
+
 scripts/                  # 演示脚本（教学/调试）
 tests/                    # pytest 测试（离线，不消耗 API 额度）
 ```
@@ -70,6 +73,8 @@ cp .env.example .env        # 然后编辑 .env，填入真实的 DEEPSEEK_API_K
 ```
 
 `.env` 已被 .gitignore 忽略，不会提交到仓库。
+
+知识库文档位于 `data/company_rules.txt`（每行一条规定），服务启动时自动加载，可自行编辑增删；文件缺失或为空时启动会直接报错。
 
 ### 3. 启动服务
 
