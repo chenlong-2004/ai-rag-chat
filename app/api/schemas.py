@@ -4,7 +4,7 @@ from pydantic import BaseModel
 
 class AskRequest(BaseModel):
     question: str
-    tone: str = "暴躁"
+    tone: str = "专业严谨"
 
 
 class RagRequest(BaseModel):

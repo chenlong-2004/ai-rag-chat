@@ -86,7 +86,7 @@ uvicorn app.main:app --reload
 
 | 接口 | 说明 | 请求体 |
 |---|---|---|
-| POST /ask | 基础问答，可指定语气 | `{"question": "...", "tone": "暴躁"}` |
+| POST /ask | 基础问答，可指定语气 | `{"question": "...", "tone": "专业严谨"}` |
 | POST /ask_rag | RAG 问答（字符计分检索） | `{"question": "..."}` |
 | POST /ask_rag_langchain | RAG 问答（关键词检索 + LangChain 链） | `{"question": "..."}` |
 

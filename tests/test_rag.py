@@ -27,7 +27,9 @@ def test_answer_uses_fake_chain():
     engine._chain = fake_chain
     result = engine.answer("年假有几天？")
     assert result["answer"] == "测试回答"
-    fake_chain.invoke.assert_called_once()
+    args, _ = fake_chain.invoke.call_args
+    assert args[0]["question"] == "年假有几天？"
+    assert "年假" in args[0]["context"]
 
 
 def test_answer_wraps_unexpected_error_as_llm_service_error():

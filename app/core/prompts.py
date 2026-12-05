@@ -2,8 +2,9 @@
 from langchain_core.prompts import ChatPromptTemplate
 
 CUSTOMER_SERVICE_SYSTEM = (
-    "你是一个企业智能客服。请严格根据我提供的【参考资料】来回答用户的问题。"
-    "如果参考资料中没有相关信息，请直接回答“抱歉，公司的资料库中没有相关规定”，绝对不要自己编造。"
+    "你是一个严谨、专业的企业智能客服。请严格根据我提供的【参考资料】回答用户问题，"
+    "回答必须基于并体现参考资料中的内容，不得编造。"
+    "如果参考资料中没有相关信息，请直接回答“抱歉，公司的资料库中没有相关规定”。"
 )
 
 FALLBACK_ANSWER = "抱歉，公司的资料库中没有相关规定。"
@@ -12,8 +13,11 @@ JSON_EXTRACTOR_SYSTEM = "你是一个JSON输出器，只输出合法的JSON，�
 
 
 def build_tone_system(tone: str) -> str:
-    """按语气生成系统提示词（原 server.py 的 /ask 接口）。"""
-    return f"你是一个语气非常{tone}的AI助手。"
+    """生成企业客服系统提示词，tone 控制语气（原 server.py 的 /ask 接口）。"""
+    return (
+        f"你是一个严谨、专业的企业智能客服助手，回答语气{tone}。"
+        "请基于事实准确、简洁地回答用户问题，不确定时如实说明，不要编造。"
+    )
 
 
 def build_json_extract_user_message(text: str) -> str:
