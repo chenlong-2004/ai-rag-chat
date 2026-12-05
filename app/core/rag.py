@@ -12,7 +12,14 @@ class RagEngine:
 
     def __init__(self, documents: list[str]):
         self.documents = documents
-        self._chain = get_rag_chat_prompt() | get_llm() | StrOutputParser()
+        self._chain = None
+
+    @property
+    def chain(self):
+        """懒加载 LCEL 链：首次调用时才构建，便于测试且避免构造时校验密钥。"""
+        if self._chain is None:
+            self._chain = get_rag_chat_prompt() | get_llm() | StrOutputParser()
+        return self._chain
 
     def retrieve(self, query: str, mode: str = "chars") -> str:
         """mode="chars" 字符计分；mode="keywords" 关键词拼接。"""
@@ -26,7 +33,7 @@ class RagEngine:
         if not context:
             return {"retrieved_context": "", "answer": FALLBACK_ANSWER}
         try:
-            answer = self._chain.invoke({"context": context, "question": question})
+            answer = self.chain.invoke({"context": context, "question": question})
         except AppError:
             raise
         except Exception as exc:
